@@ -1,0 +1,4 @@
+CREATE POLICY "Public read deorepo_images" ON storage.objects FOR SELECT USING (bucket_id = 'deorepo_images');
+CREATE POLICY "Admins upload deorepo_images" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'deorepo_images' AND public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admins update deorepo_images" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'deorepo_images' AND public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admins delete deorepo_images" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'deorepo_images' AND public.has_role(auth.uid(), 'admin'));
