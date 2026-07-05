@@ -44,7 +44,7 @@ export function SiteHeader() {
               href="mailto:deosiatah0@gmail.com"
               className="hidden sm:inline-flex items-center rounded-[10px] bg-bone px-5 py-2 text-[14px] font-normal text-ink shadow-[0_1px_4px_rgba(0,0,0,0.1),0_0_1px_rgba(0,0,0,0.1)] hover:bg-snow transition-colors"
             >
-              Hire Me
+              Connect
             </a>
             <button
               type="button"
