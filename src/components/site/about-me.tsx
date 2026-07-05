@@ -14,7 +14,7 @@ export function AboutMe() {
               Hello am Siatah.
             </p>
             <p className="text-[15px] text-fog leading-[1.6] tracking-[-0.011em] max-w-[62ch]">
-              Motivated and purpose-driven Full Stack Developer currently pursuing a B.Sc. in Computer Science at Maasai Mara University. Graduate of the Power Learn Project Africa, with hands-on experience in the MERN stack and AI integrations. Passionate about building secure, scalable, and impactful digital solutions. Currently exploring cybersecurity as a Tier-1 SOC Analyst, aiming to develop secure-by-design systems and defend against modern threats.
+              Motivated and purpose-driven Backend Developer currently pursuing a B.Sc. in Computer Science at Maasai Mara University. Graduate of the Power Learn Project Africa and TechCrush Africa, with hands-on experience in the MERN stack and AI integrations. Passionate about building secure, scalable, and impactful digital solutions. Currently deepening expertise in agentic AI, building RAG-powered systems and intelligent automation solutions at scale
             </p>
           </div>
         </div>

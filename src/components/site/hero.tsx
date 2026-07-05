@@ -10,7 +10,7 @@ export function Hero() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border-hairline bg-white/[0.03] px-3 py-1 text-[12px] text-fog">
               <span className="h-1.5 w-1.5 rounded-full bg-mint animate-pulse" />
-              Available for new work
+              Available
             </div>
             <h1 className="mt-8 font-normal text-snow leading-[0.94] tracking-[-0.028em] text-[52px] md:text-[64px]">
               <span className="block min-h-[98px] md:min-h-[60px]">
@@ -20,15 +20,14 @@ export function Hero() {
           </div>
           <div className="flex flex-col gap-8">
             <p className="text-[16px] md:text-[18px] leading-[1.5] text-fog tracking-[-0.011em]">
-              Hello! am Siatah Deogracious. A passionate software developer and tier-one SOC Analyst,dedicated in
-              building future-proof and secure solutions.
+              Hello! I am Siatah Deogracious. A passionate software developer and agentic AI engineer, dedicated to building future-proof and intelligent solutions.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="mailto:deosiatah0@gmail.com"
                 className="inline-flex items-center gap-2 rounded-[10px] bg-bone px-5 py-2.5 text-[14px] text-ink shadow-[0_1px_4px_rgba(0,0,0,0.1)] hover:bg-snow transition-colors"
               >
-                Hire Me
+                Connect
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
               <a
