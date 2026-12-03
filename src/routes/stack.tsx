@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { Reveal } from "@/components/site/reveal";
 import { toolGroups, skillCategories } from "@/components/site/stack-data";
 import { BrandIcon } from "@/components/site/brand-icon";
+import { absoluteUrl, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/stack")({
   head: () => ({
@@ -21,8 +22,10 @@ export const Route = createFileRoute("/stack")({
           "The full toolkit and technical skills I work with — frontend, backend, databases, AI systems, and infrastructure.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: absoluteUrl("/stack") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [canonicalLink("/stack")],
   }),
   component: StackPage,
 });
@@ -80,9 +83,7 @@ function StackPage() {
                           <p className="text-[14px] text-snow/95 tracking-[-0.023em]">
                             {item.name}
                           </p>
-                          <p className="mt-0.5 text-[12px] leading-[1.45] text-fog">
-                            {item.note}
-                          </p>
+                          <p className="mt-0.5 text-[12px] leading-[1.45] text-fog">{item.note}</p>
                         </div>
                       </li>
                     ))}

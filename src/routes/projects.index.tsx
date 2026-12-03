@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/footer";
 import { ProjectsGrid } from "@/components/site/projects-grid";
 import { projectsQuery } from "@/lib/queries";
+import { absoluteUrl, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/")({
   loader: async ({ context }) => {
@@ -13,18 +14,18 @@ export const Route = createFileRoute("/projects/")({
       { title: "Projects — Deo Siatah" },
       {
         name: "description",
-        content:
-          "The full project archive — every shipped build, experiment, and case study.",
+        content: "The full project archive — every shipped build, experiment, and case study.",
       },
       { property: "og:title", content: "Projects — Deo Siatah" },
       {
         property: "og:description",
-        content:
-          "The full project archive — every shipped build, experiment, and case study.",
+        content: "The full project archive — every shipped build, experiment, and case study.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: absoluteUrl("/projects") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [canonicalLink("/projects")],
   }),
   errorComponent: ({ error }) => (
     <div className="min-h-screen bg-void text-snow p-8" role="alert">

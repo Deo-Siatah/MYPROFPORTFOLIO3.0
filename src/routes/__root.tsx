@@ -13,6 +13,16 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  jsonLdScript,
+  personJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -79,24 +89,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Siatah Deogracious — Fullstack Developer & SOC Analyst" },
-      { name: "description", content: "Portfolio of Siatah Deogracious — Fullstack Developer and Tier-1 SOC Analyst building secure, future-proof digital solutions." },
-      { name: "author", content: "Siatah Deogracious" },
-      { property: "og:title", content: "Siatah Deogracious — Fullstack Developer & SOC Analyst" },
-      { property: "og:description", content: "Portfolio of Siatah Deogracious — Fullstack Developer and Tier-1 SOC Analyst building secure, future-proof digital solutions." },
+      { name: "theme-color", content: "#0b0b0c" },
+      { name: "robots", content: "index, follow" },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { name: "author", content: SITE_NAME },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:alt", content: SITE_TITLE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Siatah Deogracious — Fullstack Developer & SOC Analyst" },
-      { name: "twitter:description", content: "Portfolio of Siatah Deogracious — Fullstack Developer and Tier-1 SOC Analyst building secure, future-proof digital solutions." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3888a1c3-daf0-4a9a-aa96-30836234805b/id-preview-a9f2229f--f8bc5863-3b1c-494e-8ea5-7ee41edbc7cc.lovable.app-1783184085978.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3888a1c3-daf0-4a9a-aa96-30836234805b/id-preview-a9f2229f--f8bc5863-3b1c-494e-8ea5-7ee41edbc7cc.lovable.app-1783184085978.png" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
+      { name: "twitter:image:alt", content: SITE_TITLE },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -104,6 +125,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;420;440;450;480;500;580&display=swap",
       },
     ],
+    scripts: [jsonLdScript(personJsonLd()), jsonLdScript(websiteJsonLd())],
   }),
   shellComponent: RootShell,
   component: RootComponent,

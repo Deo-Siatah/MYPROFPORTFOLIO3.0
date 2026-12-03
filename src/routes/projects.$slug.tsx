@@ -4,29 +4,58 @@ import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/footer";
 import { projectBySlugQuery } from "@/lib/queries";
+import {
+  DEFAULT_OG_IMAGE,
+  absoluteUrl,
+  canonicalLink,
+  jsonLdScript,
+  projectJsonLd,
+  type SeoProject,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ context, params }) => {
     const project = await context.queryClient.ensureQueryData(projectBySlugQuery(params.slug));
     if (!project) throw notFound();
-    return { title: project.title, description: project.description, image: project.image_url };
+    return {
+      slug: project.slug,
+      title: project.title,
+      description: project.description,
+      image: project.image_url,
+      year: project.year,
+      tech_stack: project.tech_stack,
+      project_url: project.project_url,
+      github_url: project.github_url,
+    };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Project not found" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [{ title: "Project not found" }, { name: "robots", content: "noindex" }],
+      };
     }
+    const url = absoluteUrl(`/projects/${loaderData.slug}`);
+    const image =
+      loaderData.image && loaderData.image.startsWith("http") ? loaderData.image : DEFAULT_OG_IMAGE;
+    const description = loaderData.description || `${loaderData.title} — a project by Deo Siatah.`;
     const meta = [
       { title: `${loaderData.title} — Deo Siatah` },
-      { name: "description", content: loaderData.description || `${loaderData.title} — a project by Deo Siatah.` },
+      { name: "description", content: description },
       { property: "og:title", content: `${loaderData.title} — Deo Siatah` },
-      { property: "og:description", content: loaderData.description || `${loaderData.title} — a project by Deo Siatah.` },
+      { property: "og:description", content: description },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: url },
+      { property: "og:image", content: image },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: `${loaderData.title} — Deo Siatah` },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: image },
     ];
-    if (loaderData.image?.startsWith("http")) {
-      meta.push({ property: "og:image", content: loaderData.image });
-      meta.push({ name: "twitter:image", content: loaderData.image });
-    }
-    return { meta };
+    return {
+      meta,
+      links: [canonicalLink(`/projects/${loaderData.slug}`)],
+      scripts: [jsonLdScript(projectJsonLd(loaderData as SeoProject))],
+    };
   },
   component: ProjectDetail,
   errorComponent: ({ error, reset }) => (
@@ -50,7 +79,10 @@ export const Route = createFileRoute("/projects/$slug")({
       <div className="mx-auto max-w-[1600px] px-6 md:px-10 lg:px-12 pt-40 pb-24">
         <p className="text-[9px] uppercase tracking-[0.2em] text-steel">404</p>
         <h1 className="mt-4 text-[42px] tracking-[-0.025em]">Project not found</h1>
-        <Link to="/" className="mt-6 inline-flex rounded-[10px] bg-bone px-5 py-2 text-[14px] text-ink">
+        <Link
+          to="/"
+          className="mt-6 inline-flex rounded-[10px] bg-bone px-5 py-2 text-[14px] text-ink"
+        >
           Back home
         </Link>
       </div>
@@ -82,7 +114,9 @@ function ProjectDetail() {
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10">
             <div>
-              <p className="text-[9px] uppercase tracking-[0.2em] text-steel">Year — {project.year ?? "—"}</p>
+              <p className="text-[9px] uppercase tracking-[0.2em] text-steel">
+                Year — {project.year ?? "—"}
+              </p>
               <h1 className="mt-4 text-[52px] md:text-[64px] font-normal text-snow tracking-[-0.025em] leading-[0.94]">
                 {project.title}
               </h1>
