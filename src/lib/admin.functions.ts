@@ -28,7 +28,7 @@ const projectSchema = z.object({
 
 export const upsertProject = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => projectSchema.parse(data))
+  .validator((data: unknown) => projectSchema.parse(data))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const payload = {
@@ -57,7 +57,7 @@ export const upsertProject = createServerFn({ method: "POST" })
 
 export const deleteProject = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { id: string }) => z.object({ id: z.string().uuid() }).parse(data))
+  .validator((data: { id: string }) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await context.supabase.from("projects").delete().eq("id", data.id);
@@ -76,7 +76,7 @@ const skillSchema = z.object({
 
 export const upsertSkill = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => skillSchema.parse(data))
+  .validator((data: unknown) => skillSchema.parse(data))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const payload = { ...data, year_acquired: data.year_acquired ?? null };
@@ -99,7 +99,7 @@ export const upsertSkill = createServerFn({ method: "POST" })
 
 export const deleteSkill = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { id: string }) => z.object({ id: z.string().uuid() }).parse(data))
+  .validator((data: { id: string }) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await context.supabase.from("skills").delete().eq("id", data.id);
@@ -124,7 +124,7 @@ const siteSettingsSchema = z.object({
 
 export const updateSiteSettings = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => siteSettingsSchema.parse(data))
+  .validator((data: unknown) => siteSettingsSchema.parse(data))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const payload = { avatar_url: data.avatar_url ?? null };

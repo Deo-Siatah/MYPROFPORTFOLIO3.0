@@ -24,7 +24,7 @@ export const getProjects = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export const getProjectBySlug = createServerFn({ method: "GET" })
-  .inputValidator((input: { slug: string }) => input)
+  .validator((input: { slug: string }) => input)
   .handler(async ({ data }) => {
     const supabase = serverPublicClient();
     const { data: row, error } = await supabase

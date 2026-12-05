@@ -63,7 +63,7 @@ export const Route = createFileRoute("/projects/$slug")({
       <SiteHeader />
       <div className="mx-auto max-w-[1600px] px-6 md:px-10 lg:px-12 pt-40 pb-24">
         <h1 className="text-[32px] tracking-[-0.02em]">Something went wrong</h1>
-        <p className="mt-3 text-fog">{error.message}</p>
+        <p className="mt-3 text-fog">{error instanceof Error ? error.message : String(error)}</p>
         <button
           onClick={() => reset()}
           className="mt-6 inline-flex rounded-[10px] bg-bone px-5 py-2 text-[14px] text-ink"

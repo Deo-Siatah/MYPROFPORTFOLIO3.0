@@ -29,7 +29,7 @@ export const Route = createFileRoute("/projects/")({
   }),
   errorComponent: ({ error }) => (
     <div className="min-h-screen bg-void text-snow p-8" role="alert">
-      {error.message}
+      {error instanceof Error ? error.message : String(error)}
     </div>
   ),
   notFoundComponent: () => (
